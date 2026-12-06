@@ -1,0 +1,35 @@
+# A posts file: one account, the media it publishes, the captions.
+#
+# `media_url` is what the platform downloads. Instagram does not accept an
+# upload through this endpoint, it fetches the file from the internet, so the
+# URL must be public. In dry-run the URL is not fetched and may be omitted.
+
+account:
+  label: qistas-demo
+  instagram_id: "17841400000000000"
+  facebook_page_id: "10290000000000000"
+
+posts:
+  - id: launch-card
+    platform: instagram_feed
+    media: media/launch.jpg
+    media_url: https://example.com/qistas/launch.jpg
+    caption: |
+      Qistas now blocks a pull request when an Arabic answer drifts to the
+      wrong dialect. Five metrics, one exit code. #llm #arabic #evaluation
+
+  - id: demo-reel
+    platform: instagram_reel
+    media: media/reel.mp4
+    media_url: https://example.com/qistas/reel.mp4
+    caption: |
+      A quality gate in 20 seconds: the container is built, polled, published.
+      #qa #ci
+
+  - id: page-post
+    platform: facebook_photo
+    media: media/page.jpg
+    media_url: https://example.com/qistas/page.jpg
+    caption: |
+      New on the pipeline: the release gate reads the JUnit report of the
+      publish gate. One GO, one reason.

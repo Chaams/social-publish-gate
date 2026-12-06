@@ -1,0 +1,88 @@
+# Platform rules, as data.
+#
+# Every number here is a decision, not a law of physics. Meta changes its
+# limits and documents them in several places that do not always agree, so the
+# gate keeps them in one file you can correct without touching code. The
+# `verified_on` date says when the numbers were last read from the page in
+# `doc`; when a post is rejected by the API while this file accepted it, the
+# gate says so in the report and points back here.
+#
+# `note` is there for the numbers we could not confirm exactly. Do not remove
+# a note to make the file look tidy: it is the reason the number is a guess.
+
+profiles:
+  instagram_feed:
+    verified_on: "2026-12-06"
+    doc: https://developers.facebook.com/docs/instagram-platform/content-publishing
+    publish: {type: instagram, media: image}
+    media:
+      image:
+        formats: [jpeg]
+        min_width: 320
+        max_width: 1440
+        ratio_min: 0.8      # 4:5
+        ratio_max: 1.91     # 1.91:1
+        max_bytes: 8388608
+    caption: {max_chars: 2200, max_hashtags: 30, max_mentions: 20, max_links: 1}
+    quota: {max_per_24h: 25}
+    note: >-
+      Images are JPEG only through the publishing API. The 25 posts per 24
+      hours figure is the documented per-account limit at the time of writing.
+
+  instagram_reel:
+    verified_on: "2026-12-06"
+    doc: https://developers.facebook.com/docs/instagram-platform/content-publishing
+    publish: {type: instagram, media: video}
+    media:
+      video:
+        formats: [h264, hevc]
+        min_width: 540
+        min_seconds: 3
+        max_seconds: 900
+        ratio_min: 0.50
+        ratio_max: 0.62
+        max_bytes: 1073741824
+    caption: {max_chars: 2200, max_hashtags: 30, max_mentions: 20, max_links: 1}
+    quota: {max_per_24h: 25}
+    note: >-
+      Ratio window around 9:16 (0.5625) allows a small crop. The same 24-hour
+      account quota applies.
+
+  facebook_photo:
+    verified_on: "2026-12-06"
+    doc: https://developers.facebook.com/docs/pages-api/posts
+    publish: {type: facebook, media: image}
+    media:
+      image:
+        formats: [jpeg, png]
+        min_width: 320
+        min_height: 200
+        ratio_min: 0.5
+        ratio_max: 2.0
+        max_bytes: 10485760
+    caption: {max_chars: 63206, max_hashtags: 100, max_mentions: 100, max_links: 1}
+    quota: {max_per_24h: 100}
+    note: >-
+      The published photo is re-encoded by Facebook, so the ratio window is
+      wider than Instagram's. The size cap is our own conservative value, not
+      a documented ceiling.
+
+  facebook_video:
+    verified_on: "2026-12-06"
+    doc: https://developers.facebook.com/docs/video-api/guides/publishing
+    publish: {type: facebook, media: video}
+    media:
+      video:
+        formats: [h264, hevc]
+        min_width: 320
+        min_seconds: 1
+        max_seconds: 14400
+        ratio_min: 0.5
+        ratio_max: 2.0
+        max_bytes: 4294967296
+    caption: {max_chars: 63206, max_hashtags: 100, max_mentions: 100, max_links: 1}
+    quota: {max_per_24h: 100}
+    note: >-
+      Facebook accepts more containers and codecs than listed here. The gate
+      is deliberately narrower than the platform: only what this project has
+      actually published is allowed.
